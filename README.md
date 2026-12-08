@@ -153,7 +153,8 @@ separately from the experimental implementation.
 | Machine-specific executable path | Configurable executable path |
 | Fixed temporary filenames | Separate output directories for each run |
 | Unit-excitation output magnitude | Explicit output/input transfer function |
-| Historical example results available | End-to-end LTspice and MCP integration tests pending |
+| Historical example results available | MCP communication and schematic-saving tests passed;
+LTspice simulation tests pending |
 
 The original server remains the default entry point. The experimental refactor is kept separate so the historical implementation is not replaced before validation.
 
