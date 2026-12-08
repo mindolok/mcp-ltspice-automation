@@ -1,0 +1,17 @@
+[project]
+name = "circuit-analysis-mcp"
+version = "0.1.0"
+description = "LTspice Circuit Analysis MCP Server"
+requires-python = ">=3.13"
+dependencies = [
+    "fastmcp>=2.12.4",
+    "PyLTSpice>=4.0.0",
+    "matplotlib>=3.8.0",
+    "numpy>=1.26.0",
+]
+
+[project.scripts]
+circuit-mcp = "mcpserver.main:main"
+
+[tool.setuptools]
+packages = ["mcpserver"]
