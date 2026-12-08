@@ -124,6 +124,27 @@ Adjust the executable path if necessary and ensure the MCP client process inheri
 
 Only run trusted local schematics. LTspice is not sandboxed, and circuit directives can reference external files. Do not expose the server to untrusted users.
 
+
+## Validation
+
+The experimental MCP server was tested on Windows on
+December 8, 2026, using Python 3.13 and FastMCP 4.2.7.
+
+| Test | Status |
+| --- | --- |
+| Dependency check | PASS |
+| MCP server initialization | PASS |
+| Client-server communication via stdio | PASS |
+| Discovery of all four MCP tools | PASS |
+| Schematic-saving tool invocation | PASS |
+| Saved schematic content integrity | PASS |
+
+End-to-end transient, AC, and parameter sweep simulations
+remain pending because LTspice was unavailable in the test
+environment. Historical simulation results are preserved
+separately from the experimental implementation.
+
+
 ## Development Status
 
 | Original implementation | Experimental refactor |
