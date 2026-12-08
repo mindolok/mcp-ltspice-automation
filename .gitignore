@@ -221,3 +221,34 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# LTspice-generated files
+*.raw
+*.log
+*.db
+*.op.raw
+*.bak
+
+# Simulation outputs and temporary files
+outputs/
+temp_*
+*.tmp
+~$*
+
+# Local configuration and credentials
+.env.*
+!.env.example
+config.local.json
+
+# External simulator binaries
+ngspice-*/
+*.exe
+*.dll
+
+# IDE settings
+.vscode/
+.idea/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
