@@ -10,16 +10,33 @@ The initial implementation was developed as a student project. It is preserved a
 
 ## Architecture
 
+
 ```mermaid
 flowchart TD
-    A[LLM / MCP Client] <-->|MCP tool calls and responses| B[FastMCP Server]
-    B --> C[ASC Schematic Preparation]
-    C --> D[PyLTSpice / LTspice]
-    D --> E[RAW Waveform Data]
-    E --> F[NumPy Analysis]
-    F --> G[CSV / Matplotlib Plots / Numerical Summaries]
-    G --> B
+    A["LLM / MCP Client"] <-->|MCP Protocol| B["FastMCP Server"]
+
+    B --> T1["Save Circuit"]
+    B --> T2["Transient Analysis"]
+    B --> T3["AC Analysis"]
+    B --> T4["Parameter Sweep"]
+
+    T1 --> S["ASC File"]
+
+    T2 --> C
+    T3 --> C
+    T4 --> C
+
+    C["PyLTSpice<br/>Schematic Editing & Simulation Control"]
+    C --> D["LTspice Simulation Engine"]
+    D --> E["RAW Waveform Data"]
+    E --> F["PyLTSpice RawRead"]
+    F --> G["NumPy Analysis"]
+
+    G --> H1["CSV Data"]
+    G --> H2["Matplotlib Plots"]
+    G --> H3["Numerical Summaries"]
 ```
+
 
 The LLM selects and invokes tools; LTspice performs the circuit simulation. Python extracts and processes the resulting numerical data.
 
